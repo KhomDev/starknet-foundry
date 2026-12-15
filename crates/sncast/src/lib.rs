@@ -457,12 +457,11 @@ pub fn get_block_id(value: &str) -> Result<BlockId> {
     match value {
         "pre_confirmed" => Ok(BlockId::Tag(PreConfirmed)),
         "latest" => Ok(BlockId::Tag(Latest)),
-        "l1_accepted" => Ok(BlockId::Tag(L1Accepted)),
         _ if value.starts_with("0x") => Ok(BlockId::Hash(Felt::from_hex(value)?)),
         _ => match value.parse::<u64>() {
             Ok(value) => Ok(BlockId::Number(value)),
             Err(_) => Err(anyhow::anyhow!(
-                "Incorrect value passed for block_id = {value}. Possible values are `pre_confirmed`, `latest`, `l1_accepted`, block hash (hex) and block number (u64)"
+                "Incorrect value passed for block_id = {value}. Possible values are `pre_confirmed`, `latest`, block hash (hex) and block number (u64)"
             )),
         },
     }
